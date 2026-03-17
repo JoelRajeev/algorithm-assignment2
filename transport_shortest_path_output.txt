@@ -1,0 +1,45 @@
+============================================================
+SMART TRANSPORTATION SYSTEM - SHORTEST PATH ANALYSIS
+============================================================
+
+LIST OF INTERSECTIONS (NODES):
+Intersection_A, Intersection_B, Intersection_C, Intersection_D, Intersection_E, Intersection_F
+
+LIST OF ROADS (EDGES) WITH TRAVEL TIME/CONGESTION WEIGHT:
+Source          | Destination     | Weight (Time)  
+--------------------------------------------------
+Intersection_A  | Intersection_B  | 4              
+Intersection_A  | Intersection_C  | 2              
+Intersection_B  | Intersection_C  | 5              
+Intersection_B  | Intersection_D  | 10             
+Intersection_C  | Intersection_E  | 3              
+Intersection_D  | Intersection_E  | 4              
+Intersection_D  | Intersection_F  | 11             
+
+SOURCE POINT: Intersection_A
+DESTINATION POINT: Intersection_F
+
+ALGORITHM STEPS (DISTANCE UPDATES):
+Visiting node Intersection_A, current min distance: 0
+  Updating neighbor Intersection_B: new distance 4 via Intersection_A
+  Updating neighbor Intersection_C: new distance 2 via Intersection_A
+Visiting node Intersection_C, current min distance: 2
+  Updating neighbor Intersection_E: new distance 5 via Intersection_C
+Visiting node Intersection_B, current min distance: 4
+  Updating neighbor Intersection_D: new distance 14 via Intersection_B
+Visiting node Intersection_E, current min distance: 5
+  Updating neighbor Intersection_D: new distance 9 via Intersection_E
+Visiting node Intersection_D, current min distance: 9
+  Updating neighbor Intersection_F: new distance 20 via Intersection_D
+Visiting node Intersection_F, current min distance: 20
+
+==============================
+FINAL RESULTS
+==============================
+SHORTEST PATH: Intersection_A -> Intersection_C -> Intersection_E -> Intersection_D -> Intersection_F
+MINIMUM TOTAL TRAVEL TIME: 20 units
+
+TIME COMPLEXITY:
+Dijkstra's Algorithm with Fibonacci Heap: O(E + V log V)
+Using Binary Heap (as implemented here): O((E + V) log V)
+Where V is the number of intersections and E is the number of roads.
